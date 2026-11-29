@@ -162,7 +162,6 @@ body{background:var(--bg);color:#fff;font-family:'DM Sans',sans-serif;min-height
     </select>
   </div>
 
-  <div class="results-info" id="resultsInfo"></div>
   <div class="cards-grid" id="cardsGrid"></div>
   <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
     <button class="btn-load-more" onclick="loadMore()">Load more</button>
@@ -278,7 +277,6 @@ function applyFilters(){
   const slice=filtered.slice(0,PAGE_SIZE);
   renderGrid(slice);
   const total=filtered.length;
-  document.getElementById('resultsInfo').innerHTML=total?`Showing <strong>${Math.min(PAGE_SIZE,total)}</strong> of <strong>${total}</strong> people`:'';
   document.getElementById('loadMoreWrap').style.display=total>PAGE_SIZE?'block':'none';
 }
 
@@ -290,8 +288,6 @@ function loadMore(){
   const start=page*PAGE_SIZE;
   renderGrid(filtered.slice(start,start+PAGE_SIZE),true);
   if(start+PAGE_SIZE>=filtered.length)document.getElementById('loadMoreWrap').style.display='none';
-  const shown=Math.min((page+1)*PAGE_SIZE,filtered.length);
-  document.getElementById('resultsInfo').innerHTML=`Showing <strong>${shown}</strong> of <strong>${filtered.length}</strong> people`;
 }
 
 async function sendRequest(userId,btn){
